@@ -1,0 +1,36 @@
+{
+  "name": "lumina-ai-backend",
+  "version": "1.0.0",
+  "description": "Lumina AI Resume Analyzer - Backend (Express + PostgreSQL + Gemini AI + ATS Engine)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "migrate": "node src/db/migrate.js",
+    "db:create": "node scripts/createDb.js",
+    "db:create:test": "node scripts/createDb.js --test",
+    "test": "node tests/ats.test.js && node --test tests/unit.test.js tests/aiUnit.test.js",
+    "test:db": "node --test tests/api.test.js tests/rateLimit.test.js tests/ai.test.js",
+    "ai:check": "node scripts/checkGemini.js",
+    "test:all": "npm test && npm run test:db"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
